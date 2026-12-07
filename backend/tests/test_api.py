@@ -30,11 +30,14 @@ def teacher2(): return login("ada@oems.edu", "Teacher")        # Programming Fun
 
 
 @pytest.fixture
-def student():
+def student(admin):
     tag = uuid.uuid4().hex[:8]
-    r = client.post("/api/auth/register", json={"name": "Test " + tag, "email": f"t{tag}@student.oems.edu",
-                                                "password": PW, "registration_number": "T" + tag})
+    email = f"t{tag}@student.oems.edu"
+    r = client.post("/api/admin/students", headers=admin, json={"name": "Test " + tag, "email": email,
+                                                                "password": PW, "registration_number": "T" + tag})
     assert r.status_code == 201, r.text
+    r = client.post("/api/auth/login", json={"email": email, "password": PW, "role": "Student"})
+    assert r.status_code == 200, r.text
     return {"Authorization": "Bearer " + r.json()["access_token"]}, r.json()["user"]
 
 
@@ -57,10 +60,18 @@ def test_login_failures_and_missing_token():
     assert client.get("/api/teacher/dashboard", headers={"Authorization": "Bearer garbage"}).status_code == 401
 
 
-def test_duplicate_registration_rejected(student):
+def test_duplicate_student_rejected(student, admin):
     _, user = student
-    r = client.post("/api/auth/register", json={"name": "Dup", "email": user["email"], "password": PW, "registration_number": "X" + uuid.uuid4().hex[:6]})
+    r = client.post("/api/admin/students", headers=admin, json={"name": "Dup", "email": user["email"], "password": PW, "registration_number": "X" + uuid.uuid4().hex[:6]})
     assert r.status_code == 409
+
+
+def test_self_registration_is_gone(student, teacher):
+    body = {"name": "Self", "email": "self@x.com", "password": PW, "registration_number": "S1"}
+    assert client.post("/api/auth/register", json=body).status_code in (404, 405)
+    assert client.post("/api/admin/students", json=body).status_code == 401           # anonymous
+    assert client.post("/api/admin/students", headers=student[0], json=body).status_code == 403
+    assert client.post("/api/admin/students", headers=teacher, json=body).status_code == 403
 
 
 # ---------------------------------------------------------------- RBAC (FR-A6)
@@ -236,8 +247,8 @@ def test_admin_crud_and_referential_integrity(admin):
 
 
 # ---------------------------------------------------------------- hardening (round 2)
-def test_weak_password_rejected():
-    r = client.post("/api/auth/register", json={"name": "Weak", "email": f"w{uuid.uuid4().hex[:6]}@x.com",
+def test_weak_password_rejected(admin):
+    r = client.post("/api/admin/students", headers=admin, json={"name": "Weak", "email": f"w{uuid.uuid4().hex[:6]}@x.com",
                                                 "password": "12345678", "registration_number": "W" + uuid.uuid4().hex[:6]})
     assert r.status_code == 422
 

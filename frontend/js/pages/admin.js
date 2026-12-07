@@ -95,11 +95,24 @@ class AdminPage extends Page {
     });
   }
 
+  studentForm() {
+    formDialog('New student',
+      `<div class="field"><label for="n">Full name</label><input id="n" autocomplete="off" required></div>
+       <div class="field"><label for="r">Registration number</label><input id="r" autocomplete="off" required></div>
+       <div class="field"><label for="e">Email</label><input id="e" type="email" autocomplete="off" required></div>
+       <div class="field"><label for="p">Password (8+ characters, letters and digits)</label><input id="p" type="password" autocomplete="new-password" required></div>`,
+      async m => {
+        await api.post('/admin/students', { name: m.$('#n').value, registration_number: m.$('#r').value, email: m.$('#e').value, password: m.$('#p').value });
+        Toast.ok('Student created'); this.refresh(true);
+      });
+  }
+
   async studentsTab() {
     const ss = await api.get('/admin/students');
-    V().innerHTML = `<div class="card"><h2>Students</h2>` + Fmt.table(['Name', 'Reg. no.', 'Email', 'Attempts', 'Average', 'Status', ''], ss.map(s =>
+    V().innerHTML = `<div class="card"><div class="row between mb"><h2 style="margin:0">Students</h2><button class="btn primary" id="add">New student</button></div>` + Fmt.table(['Name', 'Reg. no.', 'Email', 'Attempts', 'Average', 'Status', ''], ss.map(s =>
       `<tr><td>${Fmt.esc(s.name)}</td><td>${Fmt.esc(s.registration_number)}</td><td>${Fmt.esc(s.email)}</td><td>${s.attempts}</td><td>${Fmt.pct(s.avg_percentage)}</td>
       <td>${s.is_active ? Fmt.badge('Active', 'ok') : Fmt.badge('Disabled', 'mute')}</td><td class="right"><button class="btn sm" data-t="${s.student_id}" data-a="${s.is_active ? 0 : 1}">${s.is_active ? 'Disable' : 'Enable'}</button></td></tr>`)) + '</div>';
+    $('add').onclick = () => this.studentForm();
     V().querySelectorAll('[data-t]').forEach(b => b.onclick = async () => {
       try { await api.put('/admin/students/' + b.dataset.t, { is_active: b.dataset.a === '1' }); this.refresh(true); } catch (e) { Toast.error(e); }
     });

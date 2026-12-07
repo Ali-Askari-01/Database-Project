@@ -21,7 +21,8 @@ def _strong(v: str) -> str:
 StrongPassword = Annotated[str, Field(min_length=8, max_length=72), AfterValidator(_strong)]
 
 
-class RegisterIn(BaseModel):
+class StudentCreateIn(BaseModel):
+    """Created by an Admin; students cannot sign themselves up."""
     name: str = Field(min_length=2, max_length=100)
     email: EmailStr
     password: StrongPassword

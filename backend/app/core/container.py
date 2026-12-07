@@ -25,7 +25,6 @@ class AppContext:
         self.hasher = PasswordHasher()
         self.tokens = TokenService(settings)
         self.throttle = LoginThrottle(settings.login_max_failures, settings.login_window_seconds)
-        self.register_throttle = LoginThrottle(settings.register_max_per_hour, 3600)
 
 
 @lru_cache
@@ -59,11 +58,11 @@ class Container:
     @cached_property
     def auth(self) -> AuthService:
         c = self.ctx
-        return AuthService(self.users, c.hasher, c.tokens, c.throttle, c.register_throttle, c.settings)
+        return AuthService(self.users, c.hasher, c.tokens, c.throttle, c.settings)
 
     @cached_property
     def admin(self) -> AdminService:
-        return AdminService(self.subjects, self.teachers, self.students, self.exams_repo, self.reports_repo, self.ctx.hasher)
+        return AdminService(self.subjects, self.teachers, self.students, self.exams_repo, self.reports_repo, self.ctx.hasher, self.users)
 
     @cached_property
     def question_service(self) -> QuestionService: return QuestionService(self.questions_repo)

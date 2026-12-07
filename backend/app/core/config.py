@@ -22,7 +22,6 @@ class Settings(BaseSettings):
     finalize_interval_seconds: int = 30
     login_max_failures: int = 5
     login_window_seconds: int = 300
-    register_max_per_hour: int = 20
     demo_password: str = ""              # shown on the sign-in page in dev only
 
     model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")

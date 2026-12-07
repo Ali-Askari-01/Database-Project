@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends
 from ..core.container import Container
 from ..domain.accounts import CurrentUser
 from .deps import get_container, require_role
-from .schemas import StudentAdminIn, SubjectIn, TeacherIn
+from .schemas import StudentAdminIn, StudentCreateIn, SubjectIn, TeacherIn
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 admin_only = require_role("Admin")
@@ -61,6 +61,11 @@ def delete_teacher(teacher_id: int, user: CurrentUser = Depends(admin_only), c: 
 @router.get("/students")
 def list_students(user: CurrentUser = Depends(admin_only), c: Container = Depends(get_container)):
     return c.students.list()
+
+
+@router.post("/students", status_code=201)
+def create_student(body: StudentCreateIn, user: CurrentUser = Depends(admin_only), c: Container = Depends(get_container)):
+    return c.admin.create_student(body)
 
 
 @router.put("/students/{student_id}")

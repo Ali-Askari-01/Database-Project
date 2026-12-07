@@ -3,15 +3,9 @@
 from ..core.container import Container
 from ..domain.accounts import CurrentUser
 from .deps import current_user, get_container
-from .schemas import LoginIn, PasswordChangeIn, ProfileIn, RegisterIn
+from .schemas import LoginIn, PasswordChangeIn, ProfileIn
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
-
-
-@router.post("/register", status_code=201)
-def register(body: RegisterIn, request: Request, c: Container = Depends(get_container)):
-    """FR-A1: students self-register. Teachers and admins are created by an Admin."""
-    return c.auth.register(body, request.client.host if request.client else "unknown")
 
 
 @router.post("/login")

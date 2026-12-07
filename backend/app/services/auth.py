@@ -8,20 +8,11 @@ from ..repositories.users import UserRepository
 
 
 class AuthService:
-    """Registration, sign-in, profile (FR-A1..A4)."""
+    """Sign-in and profile. Accounts are created by an Admin only (see AdminService)."""
 
     def __init__(self, users: UserRepository, hasher: PasswordHasher, tokens: TokenService,
-                 throttle: LoginThrottle, register_throttle: LoginThrottle, settings: Settings):
+                 throttle: LoginThrottle, settings: Settings):
         self.users, self.hasher, self.tokens, self.throttle, self.settings = users, hasher, tokens, throttle, settings
-        self.register_throttle = register_throttle
-
-    def register(self, body, client_ip: str) -> dict:
-        if self.register_throttle.blocked(client_ip):
-            raise AppError(429, "Too many registrations from this address. Try again later.")
-        self.register_throttle.failure(client_ip)             # every attempt counts, successful or not
-        row = self.users.create_student(body.name.strip(), body.email.lower(), self.hasher.hash(body.password),
-                                        body.registration_number.strip())
-        return self._session(row, "Student")
 
     def login(self, body, client_ip: str) -> dict:
         email = body.email.strip().lower()
