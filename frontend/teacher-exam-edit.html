@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OEMS Exam Setup</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/design.css">
+</head>
+<body>
+<main class="container stack">
+  <div class="row between"><div><a href="teacher-exams.html" class="small">&larr; All exams</a><h1 id="h">New exam</h1><p class="muted" id="sub"></p></div><div class="row" id="status"></div></div>
+  <div class="card" id="locked" hidden style="border-color:var(--warning)">Students have already attempted this exam, so its questions, marks and duration are locked. You can still review it.</div>
+  <form class="card" id="form" novalidate><h2>Schedule</h2>
+    <div class="field"><label for="title">Title</label><input id="title" required maxlength="150"></div>
+    <div class="fields">
+      <div class="field"><label for="start">Opens (your local time)</label><input id="start" type="datetime-local" required></div>
+      <div class="field"><label for="end">Closes</label><input id="end" type="datetime-local" required></div>
+      <div class="field"><label for="dur">Duration (minutes)</label><input id="dur" type="number" min="1" max="600" value="30" required></div>
+      <div class="field"><label for="total">Total marks</label><input id="total" type="number" min="1" value="10" required></div>
+      <div class="field"><label for="att">Attempts allowed</label><input id="att" type="number" min="1" max="10" value="1"></div>
+      <div class="field"><label for="rel">Result release</label><select id="rel"><option value="Immediate">Show answers right after submit</option>
+        <option value="AfterClose">Show answers after exam closes</option><option value="ScoreOnly">Score only, never show answers</option></select></div></div>
+    <div class="err" id="e1" role="alert"></div>
+    <button class="btn primary" id="saveHead">Save schedule</button></form>
+  <section class="card" id="qcard" hidden><div class="row between"><h2>Questions and marks</h2>
+      <div id="sum" class="row"></div></div>
+    <p class="muted small mb">Tick the questions to include and set the marks for each. The marks must add up to the exam's total before it can be published.</p>
+    <div id="qs"></div><div class="err" id="e2" role="alert"></div>
+    <div class="row mt"><button class="btn primary" id="saveQ">Save questions</button><button class="btn" id="pub"></button></div></section>
+</main>
+<script type="module" src="js/pages/teacher-exam-edit.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OEMS Question Bank</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/design.css">
+</head>
+<body>
+<main class="container stack">
+  <div class="row between"><div><h1>Question bank</h1><p class="muted" id="sub"></p></div><button class="btn primary" id="new">New question</button></div>
+  <div class="card"><div class="fields" style="align-items:end">
+    <div class="field"><label for="q">Search</label><input id="q" type="search" placeholder="Search question text"></div>
+    <div class="field"><label for="d">Difficulty</label><select id="d"><option value="">All</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+    <div class="field"><label><input type="checkbox" id="ret" style="width:auto"> Show retired</label></div></div></div>
+  <div id="list"></div>
+</main>
+<script type="module" src="js/pages/teacher-questions.js"></script>
+</body>
+</html>
+
+

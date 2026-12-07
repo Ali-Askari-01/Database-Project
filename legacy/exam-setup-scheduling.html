@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Setup & Scheduling</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-page: #FAFAF8;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A1A18;
+            --text-secondary: #6B6B66;
+            --border-color: #E4E3DD;
+            --accent: #3C3489;
+            --accent-bg: #EAE9F2;
+            --accent-text: #3C3489;
+            --success: #0F6E56;
+            --success-bg: #E7F3F0;
+            --danger: #993C1D;
+            --danger-bg: #F5EAE7;
+            --warning: #854F0B;
+            --warning-bg: #F3ECE4;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Header ──────────────────────────── */
+        .header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .header-user-info {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+        .header-user-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .header-user-role {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* ── Page Title Row ──────────────────── */
+        .page-title-row {
+            max-width: 1200px;
+            margin: 16px auto 12px;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* ── Main Grid ───────────────────────── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ── Cards ────────────────────────────── */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            align-self: start;
+        }
+        .card-header {
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* ── Form Controls ────────────────────── */
+        .input-group {
+            margin-bottom: 12px;
+        }
+        .input-label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .input-field, select {
+            width: 100%;
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-family: inherit;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-field:focus, select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-bg);
+        }
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* ── Toggle Chips (inline) ────────────── */
+        .toggles-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .toggle-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            font-size: 13px;
+            color: var(--text-secondary);
+            background: #fff;
+        }
+        .toggle-chip:hover {
+            border-color: var(--accent);
+        }
+        .toggle-chip.active {
+            background-color: var(--accent-bg);
+            border-color: var(--accent);
+            color: var(--accent-text);
+        }
+        .toggle-chip i {
+            font-size: 12px;
+        }
+
+        /* ── Buttons ──────────────────────────── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: #FFFFFF;
+            width: 100%;
+        }
+        .btn-primary:hover {
+            background-color: #312a70;
+            transform: translateY(-1px);
+        }
+
+        /* ── Table ────────────────────────────── */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th, .table td {
+            padding: 10px 12px;
+            text-align: left;
+        }
+        .table th {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .table td {
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+            font-size: 13px;
+        }
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+        .table tbody tr:hover {
+            background-color: #F9F9F8;
+        }
+
+        /* ── Badges / Pills ───────────────────── */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 500;
+            background-color: var(--accent-bg);
+            color: var(--accent-text);
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        .status-scheduled {
+            background-color: var(--success-bg);
+            color: var(--success);
+        }
+        .status-draft {
+            background-color: var(--warning-bg);
+            color: var(--warning);
+        }
+        .status-completed {
+            background-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+        .status-live {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        /* ── Icon Button ──────────────────────── */
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-size: 13px;
+        }
+        .icon-btn:hover {
+            color: var(--accent);
+            background-color: var(--accent-bg);
+        }
+
+        /* ── Exam name in table ───────────────── */
+        .exam-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+        .exam-meta {
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <i class="fa-solid fa-graduation-cap"></i> 
+        </div>
+        <div class="header-user">
+            <div class="header-user-info">
+                <span class="header-user-name">Dr. Edgar Codd</span>
+                <span class="header-user-role">Teacher</span>
+            </div>
+            <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y" alt="Avatar" class="header-avatar">
+        </div>
+    </header>
+
+    <div class="page-title-row">
+        <div>
+            <div class="page-title">Exam Setup & Scheduling</div>
+        </div>
+        <span class="page-subtitle">Manage and schedule exams for your courses</span>
+    </div>
+
+    <div class="container">
+        <!-- ── Left: Setup Form ────────────────── -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Create new exam</h2>
+            </div>
+
+            <div class="row-2">
+                <div class="input-group">
+                    <label class="input-label">Exam title</label>
+                    <input type="text" class="input-field" value="Midterm: Normalization & SQL">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Subject</label>
+                    <select>
+                        <option>Database Systems</option>
+                        <option>Operating Systems</option>
+                        <option>Data Structures</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row-3">
+                <div class="input-group">
+                    <label class="input-label">Date</label>
+                    <input type="date" class="input-field" value="2024-12-10">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Start time</label>
+                    <input type="time" class="input-field" value="09:00">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Duration (min)</label>
+                    <input type="number" class="input-field" value="30" min="5" max="180">
+                </div>
+            </div>
+
+            <div class="row-3">
+                <div class="input-group">
+                    <label class="input-label">Total questions</label>
+                    <input type="number" class="input-field" value="20" min="1" max="100">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Passing score (%)</label>
+                    <input type="number" class="input-field" value="50" min="0" max="100">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Max attempts</label>
+                    <input type="number" class="input-field" value="1" min="1" max="5">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Settings</label>
+                <div class="toggles-row">
+                    <div class="toggle-chip active" onclick="this.classList.toggle('active')">
+                        <i class="fa-solid fa-shuffle"></i> Shuffle questions
+                    </div>
+                    <div class="toggle-chip active" onclick="this.classList.toggle('active')">
+                        <i class="fa-solid fa-eye"></i> Show results instantly
+                    </div>
+                    <div class="toggle-chip" onclick="this.classList.toggle('active')">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Allow late submission
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary">
+                <i class="fa-solid fa-calendar-plus"></i> Schedule exam
+            </button>
+        </div>
+
+        <!-- ── Right: Scheduled Exams Table ────── -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Scheduled exams</h2>
+                <span class="subtitle">6 exams total</span>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Exam</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th style="width: 40px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="exam-name">Final Exam</div>
+                                <div class="exam-meta"><span class="badge">Database Systems</span></div>
+                            </td>
+                            <td style="color: var(--text-secondary);">Dec 10, 2024</td>
+                            <td>
+                                <span class="status-pill status-scheduled">
+                                    <i class="fa-solid fa-calendar-days"></i> Scheduled
+                                </span>
+                            </td>
+                            <td>
+                                <button class="icon-btn" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="exam-name">Quiz 3: Transactions</div>
+                                <div class="exam-meta"><span class="badge">Database Systems</span></div>
+                            </td>
+                            <td style="color: var(--text-secondary);">Nov 22, 2024</td>
+                            <td>
+                                <span class="status-pill status-draft">
+                                    <i class="fa-solid fa-file-pen"></i> Draft
+                                </span>
+                            </td>
+                            <td>
+                                <button class="icon-btn" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="exam-name">Midterm Exam</div>
+                                <div class="exam-meta"><span class="badge">Database Systems</span></div>
+                            </td>
+                            <td style="color: var(--text-secondary);">Oct 15, 2024</td>
+                            <td>
+                                <span class="status-pill status-completed">
+                                    <i class="fa-solid fa-check"></i> Completed
+                                </span>
+                            </td>
+                            <td>
+                                <button class="icon-btn" title="Results"><i class="fa-solid fa-chart-column"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="exam-name">Quiz 2: Normalization</div>
+                                <div class="exam-meta"><span class="badge">Database Systems</span></div>
+                            </td>
+                            <td style="color: var(--text-secondary);">Sep 28, 2024</td>
+                            <td>
+                                <span class="status-pill status-completed">
+                                    <i class="fa-solid fa-check"></i> Completed
+                                </span>
+                            </td>
+                            <td>
+                                <button class="icon-btn" title="Results"><i class="fa-solid fa-chart-column"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="exam-name">Process Scheduling Test</div>
+                                <div class="exam-meta"><span class="badge" style="background-color: #E7F3F0; color: #0F6E56;">Operating Systems</span></div>
+                            </td>
+                            <td style="color: var(--text-secondary);">Sep 20, 2024</td>
+                            <td>
+                                <span class="status-pill status-completed">
+                                    <i class="fa-solid fa-check"></i> Completed
+                                </span>
+                            </td>
+                            <td>
+                                <button class="icon-btn" title="Results"><i class="fa-solid fa-chart-column"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="exam-name">Quiz 1: Relational Algebra</div>
+                                <div class="exam-meta"><span class="badge">Database Systems</span></div>
+                            </td>
+                            <td style="color: var(--text-secondary);">Sep 14, 2024</td>
+                            <td>
+                                <span class="status-pill status-completed">
+                                    <i class="fa-solid fa-check"></i> Completed
+                                </span>
+                            </td>
+                            <td>
+                                <button class="icon-btn" title="Results"><i class="fa-solid fa-chart-column"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

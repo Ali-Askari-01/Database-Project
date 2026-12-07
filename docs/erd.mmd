@@ -1,0 +1,75 @@
+erDiagram
+    ADMIN ||--o{ SUBJECT : creates
+    ADMIN ||--o{ TEACHER : creates
+    SUBJECT ||--o{ TEACHER : "assigned to (1 subject each)"
+    SUBJECT ||--o{ QUESTION : classifies
+    SUBJECT ||--o{ EXAM : "is assessed by"
+    TEACHER ||--o{ QUESTION : authors
+    TEACHER ||--o{ EXAM : "is responsible for"
+    QUESTION ||--|{ ANSWER_OPTION : "has 2..6 (exactly 1 correct)"
+    EXAM ||--o{ EXAM_QUESTION : contains
+    QUESTION ||--o{ EXAM_QUESTION : "reused in"
+    STUDENT ||--o{ EXAM_ATTEMPT : makes
+    EXAM ||--o{ EXAM_ATTEMPT : "is attempted as"
+    EXAM_ATTEMPT ||--o{ STUDENT_ANSWER : records
+    QUESTION ||--o{ STUDENT_ANSWER : "answered in"
+    ANSWER_OPTION o|--o{ STUDENT_ANSWER : "selected (must belong to same question)"
+
+    ADMIN { int AdminID PK
+            nvarchar Name
+            nvarchar Email UK
+            varchar PasswordHash }
+    SUBJECT { int SubjectID PK
+              varchar SubjectCode UK
+              nvarchar SubjectName UK
+              int CreatedByAdminID FK }
+    TEACHER { int TeacherID PK
+              nvarchar Name
+              nvarchar Email UK
+              varchar PasswordHash
+              int SubjectID FK
+              bit IsActive }
+    STUDENT { int StudentID PK
+              nvarchar Name
+              nvarchar Email UK
+              varchar PasswordHash
+              varchar RegistrationNumber UK
+              bit IsActive }
+    QUESTION { int QuestionID PK
+               int SubjectID FK
+               int TeacherID FK
+               nvarchar QuestionText
+               varchar Difficulty
+               bit IsActive }
+    ANSWER_OPTION { int OptionID PK
+                    int QuestionID FK
+                    nvarchar OptionText
+                    bit IsCorrect }
+    EXAM { int ExamID PK
+           nvarchar Title
+           int SubjectID FK
+           int TeacherID FK
+           datetime2 StartTime
+           datetime2 EndTime
+           int DurationMinutes
+           int TotalMarks
+           int MaxAttempts
+           varchar ResultRelease
+           varchar Status }
+    EXAM_QUESTION { int ExamID PK
+                    int QuestionID PK
+                    int Marks
+                    int SortOrder }
+    EXAM_ATTEMPT { int AttemptID PK
+                   int StudentID FK
+                   int ExamID FK
+                   int AttemptNo
+                   datetime2 StartedAt
+                   datetime2 DeadlineAt
+                   datetime2 SubmittedAt
+                   int Score
+                   varchar Status }
+    STUDENT_ANSWER { int AttemptID PK
+                     int QuestionID PK
+                     int OptionID FK
+                     bit IsCorrect }

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Screen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-page: #FAFAF8;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A1A18;
+            --text-secondary: #6B6B66;
+            --border-color: #E4E3DD;
+            --success: #0F6E56;
+            --success-bg: #E7F3F0;
+            --danger: #993C1D;
+            --danger-bg: #F5EAE7;
+            --accent: #3C3489;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+        .header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .header-user-info {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+        .header-user-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .header-user-role {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .container {
+            width: 100%;
+            max-width: 520px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+        .result-summary-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .donut-chart {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 70%, var(--border-color) 70%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .donut-inner {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .donut-score {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+        .donut-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        .summary-stats {
+            display: flex;
+            gap: 24px;
+            width: 100%;
+            justify-content: center;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 16px;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .stat-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            margin-bottom: 24px;
+        }
+        .card-header {
+            margin-bottom: 16px;
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .review-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            transition: transform 0.1s;
+        }
+        .review-item.correct {
+            background-color: var(--success-bg);
+            border-color: rgba(15, 110, 86, 0.2);
+        }
+        .review-item.incorrect {
+            background-color: var(--danger-bg);
+            border-color: rgba(153, 60, 29, 0.2);
+        }
+        .question-preview {
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-right: 16px;
+            font-size: 14px;
+        }
+        .icon-result {
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .icon-result.correct {
+            color: var(--success);
+        }
+        .icon-result.incorrect {
+            color: var(--danger);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn-secondary {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .btn-secondary:hover {
+            background-color: #F9F9F8;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <i class="fa-solid fa-graduation-cap"></i> 
+        </div>
+        <div class="header-user">
+            <div class="header-user-info">
+                <span class="header-user-name">Ali Abbas</span>
+                <span class="header-user-role">Student</span>
+            </div>
+            <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y" alt="Avatar" class="header-avatar">
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="result-summary-card">
+            <div class="donut-chart">
+                <div class="donut-inner">
+                    <span class="donut-score">70%</span>
+                    <span class="donut-label">SCORE</span>
+                </div>
+            </div>
+            <h2>Exam Completed</h2>
+            <div class="subtitle">Midterm: Database Systems</div>
+            
+            <div class="summary-stats">
+                <div class="stat-item">
+                    <span class="stat-value">7 / 10</span>
+                    <span class="stat-label">Correct</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">08:42</span>
+                    <span class="stat-label">Time Taken</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Per-question review</h2>
+                <div class="subtitle">Click on any question to view detailed explanation</div>
+            </div>
+            <div class="review-list">
+                <div class="review-item correct">
+                    <span class="question-preview">1. What is the primary function of a primary key...</span>
+                    <i class="fa-solid fa-circle-check icon-result correct"></i>
+                </div>
+                <div class="review-item correct">
+                    <span class="question-preview">2. Which SQL statement is used to extract data...</span>
+                    <i class="fa-solid fa-circle-check icon-result correct"></i>
+                </div>
+                <div class="review-item incorrect">
+                    <span class="question-preview">3. Which of the following is considered a DML...</span>
+                    <i class="fa-solid fa-circle-xmark icon-result incorrect"></i>
+                </div>
+                <div class="review-item correct">
+                    <span class="question-preview">4. What does ACID stand for in database...</span>
+                    <i class="fa-solid fa-circle-check icon-result correct"></i>
+                </div>
+                <div class="review-item incorrect">
+                    <span class="question-preview">5. Which normal form deals with partial...</span>
+                    <i class="fa-solid fa-circle-xmark icon-result incorrect"></i>
+                </div>
+                <div class="review-item correct">
+                    <span class="question-preview">6. In a relational model, relations are termed as...</span>
+                    <i class="fa-solid fa-circle-check icon-result correct"></i>
+                </div>
+                <div class="review-item correct">
+                    <span class="question-preview">7. The database schema is written in...</span>
+                    <i class="fa-solid fa-circle-check icon-result correct"></i>
+                </div>
+                <div class="review-item incorrect">
+                    <span class="question-preview">8. Which of the following is not a valid SQL type?</span>
+                    <i class="fa-solid fa-circle-xmark icon-result incorrect"></i>
+                </div>
+                <div class="review-item correct">
+                    <span class="question-preview">9. What is a foreign key?</span>
+                    <i class="fa-solid fa-circle-check icon-result correct"></i>
+                </div>
+                <div class="review-item correct">
+                    <span class="question-preview">10. The command to remove rows from a table...</span>
+                    <i class="fa-solid fa-circle-check icon-result correct"></i>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-secondary">
+            <i class="fa-solid fa-house"></i> Back to dashboard
+        </button>
+    </div>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

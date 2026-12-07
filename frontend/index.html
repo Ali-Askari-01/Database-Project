@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OEMS - Online Examination Management System</title>
+  <meta name="description" content="Create subjects, question banks and timed exams, grade them automatically and see results and rankings, all backed by a relational database.">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/design.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="landing">
+<header class="land-nav">
+  <div class="land-nav-in">
+    <a class="brand" href="index.html">OEMS</a>
+    <nav class="land-links" aria-label="Page sections">
+      <a href="#how">How it works</a><a href="#roles">For everyone</a><a href="#features">Features</a>
+    </nav>
+    <div class="row">
+      <a class="btn" href="signin.html">Sign in</a>
+      <a class="btn primary" href="signin.html?register=1">Create account</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Database Systems project - CS/CE 355/373</span>
+      <h1>Exams that run themselves, <span class="grad">graded in the database.</span></h1>
+      <p class="lead">Teachers build question banks and schedule timed exams. Students sit them in the browser. SQL Server grades every attempt in one transaction and ranks the results live.</p>
+      <div class="row hero-cta">
+        <a class="btn primary big" href="signin.html">Get started</a>
+        <a class="btn big" href="#how">See how it works</a>
+      </div>
+      <ul class="trust" aria-label="Highlights">
+        <li>Timed attempts enforced by the server</li>
+        <li>Role-based access</li>
+        <li>Live results across devices</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-card">
+        <div class="mock-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock-timer">19:44</div>
+        <p class="mock-q">Which loop construct always executes its body at least once?</p>
+        <div class="mock-opt">for</div>
+        <div class="mock-opt">while</div>
+        <div class="mock-opt is-on">do-while</div>
+        <div class="mock-opt">foreach</div>
+        <div class="progress"><i style="width:60%"></i></div>
+      </div>
+      <div class="float-card float-a"><strong>10 / 10</strong><span>Score, grade A+</span></div>
+      <div class="float-card float-b"><strong>#1</strong><span>Rank this exam</span></div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Key numbers">
+    <div class="band-in">
+      <div><strong>3</strong><span>roles: admin, teacher, student</span></div>
+      <div><strong>1</strong><span>transaction per grading</span></div>
+      <div><strong>0</strong><span>stored leaderboard rows</span></div>
+      <div><strong>100%</strong><span>answers saved on the server</span></div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <h2>How it works</h2>
+    <p class="sub">Three steps from question to ranking.</p>
+    <ol class="steps">
+      <li class="card lift"><span class="num">1</span><h3>Build the bank</h3><p>Teachers add questions with one correct answer each to their subject's bank.</p></li>
+      <li class="card lift"><span class="num">2</span><h3>Schedule the exam</h3><p>Pick questions, set marks that add up to the total, a time limit and when results appear.</p></li>
+      <li class="card lift"><span class="num">3</span><h3>Grade and rank</h3><p>Attempts are saved as students answer and graded automatically on submit or timeout.</p></li>
+    </ol>
+  </section>
+
+  <section id="roles" class="section">
+    <h2>One system, three views</h2>
+    <p class="sub">Each person sees only what their role needs.</p>
+    <div class="grid g3">
+      <article class="card lift role"><span class="ico">A</span><h3>Admin</h3><p>Manage subjects and teacher accounts, enable or disable students, and watch system-wide activity.</p></article>
+      <article class="card lift role"><span class="ico">T</span><h3>Teacher</h3><p>Maintain the question bank for one subject, build exams, and review results with question-level analysis.</p></article>
+      <article class="card lift role"><span class="ico">S</span><h3>Student</h3><p>Sit open exams, resume where you left off, see your score and history, and review answers when allowed.</p></article>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <h2>Built to be trusted</h2>
+    <p class="sub">The rules live in the database, so every screen follows them.</p>
+    <div class="grid g2">
+      <div class="card feat"><h3>Exact marks</h3><p>Exam questions must add up to the exam total before it can be published.</p></div>
+      <div class="card feat"><h3>Fair timing</h3><p>The countdown comes from the server. Late answers are refused and time-outs are submitted for you.</p></div>
+      <div class="card feat"><h3>Private results</h3><p>Students see only their own attempts. Teachers see only their subject.</p></div>
+      <div class="card feat"><h3>Ties handled</h3><p>Leaderboard ranks use a documented rule: equal scores share a rank.</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to run your first exam?</h2>
+    <p>Sign in with a demo account or create a student account in under a minute.</p>
+    <div class="row cta-row">
+      <a class="btn primary big" href="signin.html">Sign in</a>
+      <a class="btn big" href="signin.html?register=1">Create account</a>
+    </div>
+  </section>
+</main>
+
+<footer class="land-foot">
+  <span>OEMS - Group 10, CS/CE 355/373 Database Systems</span>
+  <span class="muted">SQL Server - FastAPI - HTML/CSS/JS</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* OEMS design layer (round 3). Loads after theme.css and overrides tokens and components.
+   Presentation only: no selectors here change behaviour. See docs/13-ui-ux-redesign-plan.md */
+
+:root {
+  --accent: #4F46E5; --accent-strong: #3C3489; --accent-bg: #EEF0FF; --accent-text: #FFFFFF;
+  --bg: #F6F7FB; --card: #FFFFFF; --text: #14162B; --muted: #5C6079; --border: #E3E6F0;
+  --success: #0A7A64; --success-bg: #E3F6F1; --danger: #B42318; --danger-bg: #FDECEA;
+  --warning: #8A5A00; --warning-bg: #FFF4DB; --info: #1D4ED8; --info-bg: #E8EFFF;
+  --radius: 16px; --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(20,22,43,.04), 0 6px 20px rgba(20,22,43,.06);
+  --shadow-hover: 0 2px 4px rgba(20,22,43,.05), 0 14px 32px rgba(20,22,43,.10);
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #8B86FF; --accent-strong: #B9B5FF; --accent-bg: #23244A; --accent-text: #0E0F1F;
+    --bg: #0E0F1A; --card: #171828; --text: #ECEEFF; --muted: #A3A8C7; --border: #2A2C45;
+    --success: #5EE0BE; --success-bg: #123129; --danger: #FF8A7A; --danger-bg: #3A1C18;
+    --warning: #F2C46B; --warning-bg: #35290F; --info: #8DB8FF; --info-bg: #14233F;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
+    --shadow-hover: 0 2px 4px rgba(0,0,0,.4), 0 14px 32px rgba(0,0,0,.5);
+  }
+}
+
+body {
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-attachment: fixed;
+}
+h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+h2 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+h3 { font-size: 16px; font-weight: 650; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; border-radius: 6px; }
+
+/* ---- entry motion: content rises gently on load */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.96); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { from { background-position: -200px 0; } to { background-position: 200px 0; } }
+.container > *, .exam-layout > *, .grid > * { animation: rise .32s var(--ease) both; }
+.container > *:nth-child(2) { animation-delay: .04s; }
+.container > *:nth-child(3) { animation-delay: .08s; }
+.container > *:nth-child(4) { animation-delay: .12s; }
+
+/* ---- top bar */
+.topbar { background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px);
+          border-bottom: 1px solid var(--border); }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 750; color: var(--text); text-decoration: none; }
+.brand::before { content: ""; width: 26px; height: 26px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), #0EA5A4); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent); }
+.nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.nav a { white-space: nowrap; transition: background .18s var(--ease), color .18s; }
+.nav a.active { color: var(--accent); font-weight: 600; background: var(--accent-bg); }
+.chip { letter-spacing: .01em; }
+
+/* ---- cards */
+.card { transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s; }
+.card:hover { box-shadow: var(--shadow-hover); }
+.card.lift:hover, a.card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); }
+.stat { transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.stat:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.stat .v { font-variant-numeric: tabular-nums; animation: rise .4s var(--ease) both; }
+
+/* ---- buttons */
+.btn { border-radius: var(--radius-sm); padding: 10px 16px; font-weight: 600; font-size: 14px; border-color: var(--border);
+       transition: transform .15s var(--ease), background .18s, box-shadow .18s, border-color .18s; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); text-decoration: none; }
+.btn:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text);
+               box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent); }
+.btn.primary:hover:not(:disabled) { background: var(--accent-strong); border-color: var(--accent-strong); }
+.btn.sm { padding: 6px 12px; border-radius: 8px; }
+
+/* ---- forms */
+input, select, textarea { border-radius: var(--radius-sm); border-color: var(--border); padding: 11px 14px; background: var(--card);
+                          transition: border-color .18s, box-shadow .18s; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent);
+                          box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
+label { font-size: 13px; color: var(--text); font-weight: 600; margin-bottom: 6px; }
+
+/* ---- badges, tabs, progress */
+.badge { border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+.tab { font-weight: 600; transition: color .18s; }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab { position: relative; } .tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent);
+   transform: scaleX(0); transition: transform .25s var(--ease); } .tab.active::after { transform: scaleX(1); }
+.bar { height: 10px; border-radius: 999px; background: var(--border); }
+.bar > i { border-radius: 999px; background: linear-gradient(90deg, var(--accent), #0EA5A4); transition: width .6s var(--ease); }
+table tbody tr { transition: background .15s; } table tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+th { text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+
+/* ---- toasts and modals */
+.toast { border-radius: 12px; animation: slideIn .28s var(--ease) both; }
+.overlay { background: rgba(14,15,26,.5); backdrop-filter: blur(3px); animation: rise .2s var(--ease) both; }
+.modal { border-radius: 20px; animation: pop .28s var(--ease) both; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+
+/* ---- skeleton loading (used while data loads) */
+.spinner { border-color: var(--border); border-top-color: var(--accent); }
+
+/* ---- exam taking */
+.exam-top { background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(8px); }
+.timer { border-radius: 12px; font-weight: 750; }
+.opt { border-radius: 14px; padding: 14px 16px; transition: border-color .18s, background .18s, transform .15s var(--ease); }
+.opt:hover { transform: translateX(2px); }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-bg); animation: pop .3s var(--ease); }
+.qnav button { border-radius: 10px; transition: transform .15s var(--ease), background .18s; }
+.qnav button:hover { transform: translateY(-1px); }
+.progress { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 8px; }
+.progress > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #0EA5A4); transition: width .4s var(--ease); }
+
+/* ---- sign-in page */
+.login-wrap { background: transparent; }
+.login-card .card { padding: 28px; }
+.logo { font-size: 30px; font-weight: 750; letter-spacing: -.02em; }
+.demo { border-radius: 12px; }
+
+/* ---- reduced motion: keep state changes, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+                           transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .card:hover, .btn:hover, .stat:hover, .opt:hover { transform: none !important; }
+}

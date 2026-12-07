@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-page: #FAFAF8;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A1A18;
+            --text-secondary: #6B6B66;
+            --border-color: #E4E3DD;
+            --accent: #3C3489;
+            --accent-bg: #EAE9F2;
+            --accent-text: #3C3489;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+        .header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .header-user-info {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+        .header-user-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .header-user-role {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .container {
+            max-width: 480px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            margin-bottom: 24px;
+        }
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-card);
+            box-shadow: 0 0 0 1px var(--border-color);
+            margin-bottom: 16px;
+        }
+        .profile-info h2 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .profile-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            background-color: var(--accent-bg);
+            color: var(--accent-text);
+            margin-top: 8px;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            width: 100%;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-item-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .stat-item-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        .input-label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        .input-field {
+            width: 100%;
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px 10px 36px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-field:focus {
+            border-color: var(--accent);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .btn-secondary {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-page);
+        }
+        .menu-card {
+            padding: 0;
+            overflow: hidden;
+        }
+        .nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .nav-row:last-child {
+            border-bottom: none;
+        }
+        .nav-row:hover {
+            background-color: #F9F9F8;
+        }
+        .nav-row-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .nav-row-icon {
+            color: var(--accent);
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+        .chevron {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <i class="fa-solid fa-graduation-cap"></i> 
+        </div>
+        <div class="header-user">
+            <div class="header-user-info">
+                <span class="header-user-name">Ali Abbas</span>
+                <span class="header-user-role">Student</span>
+            </div>
+            <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y" alt="Avatar" class="header-avatar">
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <div class="profile-header">
+                <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y" alt="Student Avatar" class="avatar">
+                <div class="profile-info">
+                    <h2 id="profile-student-name">Ali Abbas</h2>
+                    <p id="profile-student-id">Student ID: 2024-93821</p>
+                    <span class="badge">Member since Aug 2023</span>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-item-value">14</div>
+                        <div class="stat-item-label">Exams Taken</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-value">86%</div>
+                        <div class="stat-item-label">Avg Score</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">Email address</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-envelope input-icon"></i>
+                    <input type="email" class="input-field" value="ali.abbas@university.edu">
+                </div>
+            </div>
+            <div class="input-group">
+                <label class="input-label">Password</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" class="input-field" value="********">
+                </div>
+            </div>
+            <button class="btn btn-secondary">
+                <i class="fa-solid fa-pen"></i> Update profile
+            </button>
+        </div>
+
+        <div class="card menu-card">
+            <div class="nav-row">
+                <div class="nav-row-content">
+                    <i class="fa-solid fa-file-pen nav-row-icon"></i>
+                    <span>Attempt exam / practice</span>
+                </div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </div>
+            <div class="nav-row">
+                <div class="nav-row-content">
+                    <i class="fa-solid fa-trophy nav-row-icon"></i>
+                    <span>View leaderboard</span>
+                </div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </div>
+            <div class="nav-row">
+                <div class="nav-row-content">
+                    <i class="fa-solid fa-clock-rotate-left nav-row-icon"></i>
+                    <span>View session history</span>
+                </div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </div>
+        </div>
+    </div>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

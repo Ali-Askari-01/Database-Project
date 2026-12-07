@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-page: #FAFAF8;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A1A18;
+            --text-secondary: #6B6B66;
+            --border-color: #E4E3DD;
+            --accent: #3C3489;
+            --success: #0F6E56;
+            --danger: #993C1D;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+        .header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .header-user-info {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+        .header-user-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .header-user-role {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .container {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stat-icon {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .stat-value-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .trend {
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .trend-up { color: var(--success); }
+        .trend-down { color: var(--danger); }
+        .trend-neutral { color: var(--text-secondary); }
+        
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            margin-bottom: 24px;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        /* Bar chart CSS */
+        .chart-container {
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+        .bar-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            gap: 8px;
+        }
+        .bar {
+            width: 100%;
+            max-width: 40px;
+            background-color: var(--accent);
+            border-radius: 4px 4px 0 0;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .bar:hover {
+            opacity: 1;
+        }
+        .bar-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th, .table td {
+            padding: 12px 16px;
+            text-align: left;
+        }
+        .table th {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .table td {
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+        .table tbody tr:hover {
+            background-color: #F9F9F8;
+        }
+        .teacher-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .teacher-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .teacher-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .actions-row {
+            display: flex;
+            gap: 16px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: #FFFFFF;
+        }
+        .btn-primary:hover {
+            background-color: #312a70;
+        }
+        .btn-secondary {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-page);
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .actions-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <i class="fa-solid fa-graduation-cap"></i> 
+        </div>
+        <div class="header-user">
+            <div class="header-user-info">
+                <span class="header-user-name">Admin User</span>
+                <span class="header-user-role">System Admin</span>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">System Overview</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Subjects</span>
+                    <i class="fa-solid fa-book stat-icon"></i>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-value">12</span>
+                    <span class="trend trend-neutral"><i class="fa-solid fa-minus"></i> 0%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Questions</span>
+                    <i class="fa-solid fa-layer-group stat-icon"></i>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-value">1,452</span>
+                    <span class="trend trend-up"><i class="fa-solid fa-arrow-up"></i> 12%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Teachers</span>
+                    <i class="fa-solid fa-chalkboard-user stat-icon"></i>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-value">28</span>
+                    <span class="trend trend-up"><i class="fa-solid fa-arrow-up"></i> 2%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Active Exams</span>
+                    <i class="fa-solid fa-file-pen stat-icon"></i>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-value">3</span>
+                    <span class="trend trend-down"><i class="fa-solid fa-arrow-down"></i> 1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Recent Teacher Activity</h2>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Subject</th>
+                            <th>Sessions Conducted</th>
+                            <th>Last Active</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="teacher-cell">
+
+                                    <span class="teacher-name">Prof. Alan Turing</span>
+                                </div>
+                            </td>
+                            <td>Computer Science 101</td>
+                            <td>45</td>
+                            <td style="color: var(--text-secondary);">2 hrs ago</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="teacher-cell">
+
+                                    <span class="teacher-name">Dr. Grace Hopper</span>
+                                </div>
+                            </td>
+                            <td>Software Engineering</td>
+                            <td>32</td>
+                            <td style="color: var(--text-secondary);">5 hrs ago</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="teacher-cell">
+
+                                    <span class="teacher-name">Dr. Edgar Codd</span>
+                                </div>
+                            </td>
+                            <td>Database Systems</td>
+                            <td>88</td>
+                            <td style="color: var(--text-secondary);">1 day ago</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="teacher-cell">
+
+                                    <span class="teacher-name">Prof. Ada Lovelace</span>
+                                </div>
+                            </td>
+                            <td>Algorithms</td>
+                            <td>12</td>
+                            <td style="color: var(--text-secondary);">3 days ago</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="teacher-cell">
+
+                                    <span class="teacher-name">Dr. John von Neumann</span>
+                                </div>
+                            </td>
+                            <td>System Architecture</td>
+                            <td>24</td>
+                            <td style="color: var(--text-secondary);">1 week ago</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="actions-row">
+            <button class="btn btn-primary">
+                <i class="fa-solid fa-layer-group"></i> Manage question bank
+            </button>
+            <button class="btn btn-secondary">
+                <i class="fa-solid fa-users-gear"></i> Manage teachers
+            </button>
+        </div>
+    </div>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

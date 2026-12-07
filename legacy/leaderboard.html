@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-page: #FAFAF8;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A1A18;
+            --text-secondary: #6B6B66;
+            --border-color: #E4E3DD;
+            --accent: #3C3489;
+            --accent-bg: rgba(60, 52, 137, 0.06);
+            --gold: #F59E0B;
+            --gold-bg: #FEF3C7;
+            --silver: #9CA3AF;
+            --silver-bg: #F3F4F6;
+            --bronze: #B45309;
+            --bronze-bg: #FEF3C7;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+        .header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .header-user-info {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+        .header-user-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .header-user-role {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .container {
+            width: 100%;
+            max-width: 560px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+        .filters-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .filter-wrapper {
+            position: relative;
+            flex: 1;
+        }
+        .filter-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+        .filter-select {
+            width: 100%;
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px 10px 36px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text-primary);
+            outline: none;
+            appearance: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .filter-select:focus {
+            border-color: var(--accent);
+        }
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 0 24px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .card-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th, .table td {
+            padding: 12px 24px;
+            text-align: left;
+        }
+        .table th {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-top: 16px;
+        }
+        .table td {
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+        .table tbody tr {
+            transition: background-color 0.2s;
+        }
+        .table tbody tr:hover {
+            background-color: #F9F9F8;
+        }
+        .highlight-row {
+            background-color: var(--accent-bg) !important;
+            border-left: 3px solid var(--accent);
+        }
+        .highlight-row td:first-child {
+            padding-left: 21px; /* offset for border */
+        }
+        .highlight-row td {
+            color: var(--accent);
+        }
+        .highlight-name {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .rank-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .rank-1 { background-color: var(--gold-bg); color: var(--gold); }
+        .rank-2 { background-color: var(--silver-bg); color: var(--silver); }
+        .rank-3 { background-color: var(--bronze-bg); color: var(--bronze); }
+        .rank-other { color: var(--text-secondary); font-weight: 500; padding-left: 8px; }
+        
+        .student-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .student-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .student-name {
+            font-weight: 500;
+        }
+        .score-value {
+            font-weight: 600;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <i class="fa-solid fa-graduation-cap"></i> 
+        </div>
+        <div class="header-user">
+            <div class="header-user-info">
+                <span class="header-user-name">Ali Abbas</span>
+                <span class="header-user-role">Student</span>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="filters-row">
+            <div class="filter-wrapper">
+                <i class="fa-solid fa-book filter-icon"></i>
+                <select class="filter-select">
+                    <option>Database Systems</option>
+                    <option>Operating Systems</option>
+                    <option>Data Structures</option>
+                </select>
+            </div>
+            <div class="filter-wrapper">
+                <i class="fa-solid fa-file-lines filter-icon"></i>
+                <select class="filter-select">
+                    <option>Quiz 2: Normalization</option>
+                    <option>Midterm Exam</option>
+                    <option>Quiz 1: Relational Algebra</option>
+                    <option>All Sessions</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fa-solid fa-trophy" style="color: var(--gold);"></i>
+                <h2>Top Performers</h2>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width: 60px;">Rank</th>
+                        <th>Student</th>
+                        <th style="text-align: right;">Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><div class="rank-badge rank-1">1</div></td>
+                        <td>
+                            <div class="student-cell">
+
+                                <span class="student-name">Alice Smith</span>
+                            </div>
+                        </td>
+                        <td style="text-align: right;" class="score-value">98%</td>
+                    </tr>
+                    <tr>
+                        <td><div class="rank-badge rank-2">2</div></td>
+                        <td>
+                            <div class="student-cell">
+
+                                <span class="student-name">Bob Johnson</span>
+                            </div>
+                        </td>
+                        <td style="text-align: right;" class="score-value">95%</td>
+                    </tr>
+                    <tr>
+                        <td><div class="rank-badge rank-3">3</div></td>
+                        <td>
+                            <div class="student-cell">
+
+                                <span class="student-name">Charlie Davis</span>
+                            </div>
+                        </td>
+                        <td style="text-align: right;" class="score-value">92%</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td><div class="rank-other">4</div></td>
+                        <td>
+                            <div class="student-cell">
+
+                                <span class="student-name highlight-name">Ali Abbas (You)</span>
+                            </div>
+                        </td>
+                        <td style="text-align: right;" class="score-value">88%</td>
+                    </tr>
+                    <tr>
+                        <td><div class="rank-other">5</div></td>
+                        <td>
+                            <div class="student-cell">
+
+                                <span class="student-name">Eve Martinez</span>
+                            </div>
+                        </td>
+                        <td style="text-align: right;" class="score-value">85%</td>
+                    </tr>
+                    <tr>
+                        <td><div class="rank-other">6</div></td>
+                        <td>
+                            <div class="student-cell">
+
+                                <span class="student-name">Frank Wilson</span>
+                            </div>
+                        </td>
+                        <td style="text-align: right;" class="score-value">82%</td>
+                    </tr>
+                    <tr>
+                        <td><div class="rank-other">7</div></td>
+                        <td>
+                            <div class="student-cell">
+
+                                <span class="student-name">Grace Lee</span>
+                            </div>
+                        </td>
+                        <td style="text-align: right;" class="score-value">79%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

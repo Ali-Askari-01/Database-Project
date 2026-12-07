@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in - OEMS</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/design.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="logo">OEMS</div>
+    <p class="muted center mb">Online Examination Management System</p>
+    <div class="card">
+      <div class="tabs" id="tabs"></div>
+      <form id="form" novalidate>
+        <div id="regFields" hidden>
+          <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+          <div class="field"><label for="reg">Registration number</label><input id="reg"></div>
+        </div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <div class="field" id="roleField"><label for="role">Sign in as</label>
+          <select id="role"><option value="">Detect automatically</option><option>Student</option><option>Teacher</option><option>Admin</option></select></div>
+        <button class="btn primary" style="width:100%" id="submit">Sign in</button>
+        <div class="err" id="err" role="alert"></div>
+      </form>
+    </div>
+    <div class="demo" id="demo" hidden></div></div>
+</div>
+<script type="module" src="js/pages/login.js"></script>
+</body>
+</html>
+
+
+
+
